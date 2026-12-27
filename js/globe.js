@@ -65,7 +65,7 @@ export class Globe {
   // screen position of unit vector v lifted by factor lift (0 = surface)
   project(v, lift = 0) {
     const [x, y, z] = v, { lon, lat, R, cx, cy } = this, a = z * cos(lon) + x * sin(lon), r = R * (1 + 0.46 * lift);
-    return [cx + r * (x * cos(lon) - z * sin(lon)), cy - r * (y * cos(lat) - a * sin(lat)) - R * 0.297 * lift, a * cos(lat) + y * sin(lat)];
+    return [cx + r * (x * cos(lon) - z * sin(lon)), cy - r * (y * cos(lat) - a * sin(lat)) - R * 0.62 * lift, a * cos(lat) + y * sin(lat)];
   }
 
   drawStars(g) {
