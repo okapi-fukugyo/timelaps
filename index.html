@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Time Laps</title>
+<meta name="description" content="3つの都市の時差と、会議できる時間を地球儀の上で。">
+<meta name="theme-color" content="#020818">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <h1 class="logo">Time Laps</h1>
+    <div class="top-actions">
+      <button id="langBtn" class="chip" type="button">EN</button>
+      <button id="helpBtn" class="chip round" type="button" aria-label="使い方">?</button>
+    </div>
+  </header>
+
+  <section class="globe-wrap">
+    <canvas id="globe" aria-label="地球儀"></canvas>
+    <p class="hint" id="pickHint"></p>
+  </section>
+
+  <section class="panel">
+    <div class="summary">
+      <div class="sum-main">
+        <span class="label" id="sharedLabel"></span>
+        <b id="sharedHours" class="big"></b>
+        <span id="sharedRange" class="range"></span>
+      </div>
+      <div class="sum-actions">
+        <button id="bestBtn" class="btn accent" type="button"></button>
+        <button id="nowBtn" class="btn" type="button"></button>
+      </div>
+    </div>
+
+    <div class="datebar">
+      <button id="prevDay" class="chip round" type="button" aria-label="前日">‹</button>
+      <label class="date"><input type="date" id="dateInput"><span id="dateText"></span></label>
+      <button id="nextDay" class="chip round" type="button" aria-label="翌日">›</button>
+    </div>
+
+    <div id="rows" class="rows"></div>
+    <input type="range" id="slider" class="slider" min="0" max="47" step="1" aria-label="時刻">
+
+    <button id="addBtn" class="add" type="button"></button>
+  </section>
+
+  <footer class="foot"><span id="credit"></span></footer>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search">
+      <button class="chip" id="sheetClose" type="button"></button>
+    </div>
+    <ul id="results" class="results"></ul>
+  </div>
+</div>
+
+<div class="toast" id="pickToast" hidden>
+  <div><small id="pickLabel"></small><b id="pickName"></b><span id="pickMeta"></span></div>
+  <div class="toast-actions" id="pickActions"></div>
+</div>
+
+<div class="sheet" id="helpSheet" hidden>
+  <div class="sheet-card help" role="dialog" aria-modal="true">
+    <h2 id="helpTitle"></h2>
+    <p id="helpBody"></p>
+    <button class="btn" id="helpClose" type="button"></button>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
